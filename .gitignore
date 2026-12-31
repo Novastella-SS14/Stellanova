@@ -319,3 +319,11 @@ error.glsl
 
 # C# Dev Kit cache file
 *.lscache
+
+# Local AI agent settings and skills
+.agents/
+.codex/
+.claude/
+.cursor/
+.gemini/
+.windsurf/

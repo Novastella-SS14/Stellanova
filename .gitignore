@@ -321,6 +321,7 @@ error.glsl
 *.lscache
 
 # Local AI agent settings and skills
+/AGENTS.md
 .agents/
 .codex/
 .claude/

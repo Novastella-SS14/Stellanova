@@ -4,3 +4,4 @@
   source: "https://deb.debian.org/debian/pool/main/w/wine/fonts-wine_10.0~repack-6_all.deb"
   # FontForge source: https://github.com/wine-mirror/wine/blob/wine-10.0/fonts/tahoma.sfd
   # Modified 2026-12-31 for Stellanova with fontTools: removed EBDT, EBLC and BDF tables for FreeType outlines.
+  # Matched vertical metrics to Noto Sans so mixed-style chat lines share the same spacing.

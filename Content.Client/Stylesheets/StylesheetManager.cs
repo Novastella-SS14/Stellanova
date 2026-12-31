@@ -3,12 +3,14 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Client.Stylesheets.Stylesheets;
 using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.RichText;
 using Robust.Shared.Reflection;
 
 namespace Content.Client.Stylesheets
 {
     public sealed partial class StylesheetManager : IStylesheetManager
     {
+        [Dependency] private FontTagHijackHolder _fontTags = default!;
         [Dependency] private ILogManager _logManager = default!;
         [Dependency] private IUserInterfaceManager _userInterfaceManager = default!;
         [Dependency] private IReflectionManager _reflection = default!;
@@ -36,7 +38,18 @@ namespace Content.Client.Stylesheets
             UnusedSheetlets = [..tys];
 
             Stylesheets = new Dictionary<string, Stylesheet>();
-            SheetNanotrasen = Init(new NanotrasenStylesheet(new BaseStylesheet.NoConfig(), this));
+            var nanotrasen = new NanotrasenStylesheet(new BaseStylesheet.NoConfig(), this);
+            SheetNanotrasen = Init(nanotrasen);
+
+            // Speech explicitly requests Default, overriding the output panel font.
+            var family = nanotrasen.BaseFont;
+            var normal = family.GetFont(FontTag.DefaultSize);
+            _fontTags.Hijack = (id, size) => id.Id switch
+            {
+                FontTag.DefaultFont or BoldTag.BoldFont => size == FontTag.DefaultSize ? normal : family.GetFont(size),
+                _ => null,
+            };
+
             SheetSystem = Init(new SystemStylesheet(new BaseStylesheet.NoConfig(), this));
 
             _userInterfaceManager.Stylesheet = SheetNanotrasen;

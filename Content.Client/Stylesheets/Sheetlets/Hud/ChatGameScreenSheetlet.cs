@@ -1,4 +1,4 @@
-using Content.Client.Stylesheets.Fonts;
+using Robust.Client.UserInterface.RichText;
 using Content.Client.UserInterface.Screens;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -14,7 +14,7 @@ public sealed class ChatGameScreenSheetlet : Sheetlet<PalettedStylesheet>
     {
         return
         [
-            E<OutputPanel>().Class("ChatMessages").Font(SourceFonts.HudDefault(ResCache, 12)),
+            E<OutputPanel>().Class("ChatMessages").Font(sheet.BaseFont.GetFont(FontTag.DefaultSize)),
             E()
                 .Class(SeparatedChatGameScreen.StyleClassChatContainer)
                 .Panel(new StyleBoxFlat(sheet.SecondaryPalette.Background)),

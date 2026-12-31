@@ -1,0 +1,5 @@
+- files: ["Tahoma-Regular.ttf"]
+  license: "LGPL-2.1-or-later"
+  copyright: "Copyright (c) 2004 Larry Snyder, based on Bitstream Vera Sans Copyright (c) 2003 by Bitstream, Inc."
+  source: "https://deb.debian.org/debian/pool/main/w/wine/fonts-wine_10.0~repack-6_all.deb"
+  # FontForge source: https://github.com/wine-mirror/wine/blob/wine-10.0/fonts/tahoma.sfd

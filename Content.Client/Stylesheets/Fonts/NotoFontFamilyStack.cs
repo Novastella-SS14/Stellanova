@@ -15,6 +15,8 @@ namespace Content.Client.Stylesheets.Fonts;
 [PublicAPI]
 public sealed class NotoFontFamilyStack(IResourceCache resCache, string variant = "")
 {
+    private readonly bool _useTahoma = variant.Length == 0;
+
     /// <summary>
     ///     The primary font path, with string substitution markers.
     /// </summary>
@@ -70,6 +72,10 @@ public sealed class NotoFontFamilyStack(IResourceCache resCache, string variant 
             string.Format(_fontPrimary, kindStr, simpleKindStr, boldOrRegularStr),
             string.Format(_fontSymbols, kindStr, simpleKindStr, boldOrRegularStr),
         };
+        // Wine Tahoma lacks distinct bold outlines and italic faces.
+        if (kind == FontKind.Regular && _useTahoma)
+            fontList.Insert(0, "/Fonts/Tahoma/Tahoma-Regular.ttf");
+
         fontList.AddRange(_extras);
         return fontList.ToArray();
     }

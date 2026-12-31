@@ -1,4 +1,4 @@
-using Content.Client.Resources;
+using Content.Client.Stylesheets.Fonts;
 using Content.Client.UserInterface.Screens;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -12,16 +12,9 @@ public sealed class ChatGameScreenSheetlet : Sheetlet<PalettedStylesheet>
 {
     public override StyleRule[] GetRules(PalettedStylesheet sheet, object config)
     {
-        // HudDefault uses Verdana Bold. A local resource mount can supply the licensed face.
-        const string verdana = "/Fonts/Verdana/verdanab.ttf";
-        const string fallback = "/Fonts/DejaVuSans/DejaVuSans-Bold.ttf";
-        var chatFont = ResCache.GetFont(ResCache.ContentFileExists(verdana)
-            ? new[] { verdana, fallback, "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf" }
-            : new[] { fallback, "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf" }, 12);
-
         return
         [
-            E<OutputPanel>().Class("ChatMessages").Font(chatFont),
+            E<OutputPanel>().Class("ChatMessages").Font(SourceFonts.HudDefault(ResCache, 12)),
             E()
                 .Class(SeparatedChatGameScreen.StyleClassChatContainer)
                 .Panel(new StyleBoxFlat(sheet.SecondaryPalette.Background)),

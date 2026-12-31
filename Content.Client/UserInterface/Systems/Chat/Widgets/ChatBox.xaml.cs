@@ -154,11 +154,27 @@ public partial class ChatBox : UIWidget, IEntityLinkClickHandler
 
     public void AddLine(string message, Color color)
     {
-        var formatted = new FormattedMessage(3);
-        formatted.PushColor(color);
-        formatted.AddMarkupOrThrow(message);
-        formatted.Pop();
-        Contents.AddMessage(formatted, tagsAllowed: null);
+        var parsed = FormattedMessage.FromMarkupOrThrow(message);
+        if (!message.Contains("[bold]"))
+        {
+            Contents.AddMessage(parsed, tagsAllowed: null, defaultColor: color);
+            return;
+        }
+
+        var formatted = new FormattedMessage(parsed.Count);
+        foreach (var node in parsed)
+        {
+            // HudDefault is already bold. The default bold tag would switch back to Noto.
+            if (node.Name == "bold")
+                continue;
+
+            if (node.Closing)
+                formatted.Pop();
+            else
+                formatted.PushTag(node);
+        }
+
+        Contents.AddMessage(formatted, tagsAllowed: null, defaultColor: color);
     }
 
     public void Focus(ChatSelectChannel? channel = null)

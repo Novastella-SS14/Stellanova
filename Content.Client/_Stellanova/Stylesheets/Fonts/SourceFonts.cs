@@ -13,10 +13,12 @@ namespace Content.Client._Stellanova.Stylesheets.Fonts;
 internal static class SourceFonts
 {
     private const string FontDirectory = "/Fonts/_Stellanova/DejaVuSans/";
-    public const string HintFontId = "BudgetLabel";
+    public const string HintFontId = nameof(CenterPrintText);
+    // 13 pt is about 17 px at 96 DPI, close to the 18 px Source preset.
+    public const int SpeechSize = 13;
 
-    public static Font BudgetLabel(IResourceCache cache, int size)
-        => Load(cache, size, "/Fonts/CourierNew/cour.ttf", "/Fonts/RobotoMono/RobotoMono-Regular.ttf");
+    public static Font CenterPrintText(IResourceCache cache, int size)
+        => Load(cache, size, "/Fonts/Trebuchet/trebucbd.ttf", "/Fonts/NotoSans/NotoSans-Bold.ttf");
 
     public static Font HudDefault(IResourceCache cache, int size)
     {

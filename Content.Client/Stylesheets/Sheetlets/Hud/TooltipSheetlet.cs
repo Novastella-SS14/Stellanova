@@ -55,11 +55,11 @@ public sealed class TooltipSheetlet<T> : Sheetlet<T> where T: PalettedStylesheet
             E<PanelContainer>()
                 .Class("speechBox", "whisperBox")
                 .ParentOf(E<RichTextLabel>())
-                .Font(SourceFonts.BudgetLabel(ResCache, 12)),
+                .Font(SourceFonts.CenterPrintText(ResCache, SourceFonts.SpeechSize)),
             E<PanelContainer>()
                 .Class("speechBox", "emoteBox")
                 .ParentOf(E<RichTextLabel>().Class("bubbleContent"))
-                .Prop(Label.StylePropertyFont, SourceFonts.BudgetLabel(ResCache, 12)),
+                .Prop(Label.StylePropertyFont, SourceFonts.CenterPrintText(ResCache, SourceFonts.SpeechSize)),
         ];
     }
 }

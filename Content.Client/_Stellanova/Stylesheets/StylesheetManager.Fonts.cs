@@ -14,14 +14,11 @@ public sealed partial class StylesheetManager
         // Speech markup explicitly selects a font, overriding the default UI style.
         var normal = family.GetFont(FontTag.DefaultSize);
         var cache = IoCManager.Resolve<IResourceCache>();
-        var whisper = SourceFonts.BudgetLabel(cache, 11);
-        var emote = SourceFonts.BudgetLabel(cache, FontTag.DefaultSize);
+        var speech = SourceFonts.CenterPrintText(cache, SourceFonts.SpeechSize);
         _fontTags.Hijack = (id, size) => id.Id switch
         {
             FontTag.DefaultFont or BoldTag.BoldFont => size == FontTag.DefaultSize ? normal : family.GetFont(size),
-            SourceFonts.HintFontId when size == 11 => whisper,
-            SourceFonts.HintFontId when size == FontTag.DefaultSize => emote,
-            SourceFonts.HintFontId => SourceFonts.BudgetLabel(cache, size),
+            SourceFonts.HintFontId => speech,
             _ => null,
         };
     }

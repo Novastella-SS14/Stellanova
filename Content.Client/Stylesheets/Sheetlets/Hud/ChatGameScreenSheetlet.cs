@@ -2,7 +2,7 @@ using Content.Client.UserInterface.Screens;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
-using Robust.Client.UserInterface.RichText; // #Stellanova Changes - 3
+using Robust.Client.UserInterface.RichText; // Stellanova - PR№ 3 - Font Changes
 using static Content.Client.Stylesheets.StylesheetHelpers;
 
 namespace Content.Client.Stylesheets.Sheetlets.Hud;
@@ -14,11 +14,11 @@ public sealed class ChatGameScreenSheetlet : Sheetlet<PalettedStylesheet>
     {
         return
         [
-            // #Stellanova Changes - 3 - Start
+            // Stellanova - PR№ 3 - Font Changes - Start
             E<OutputPanel>()
                 .Class("ChatMessages")
                 .Font(sheet.BaseFont.GetFont(FontTag.DefaultSize)),
-            // #Stellanova Changes - 3 - End
+            // Stellanova - PR№ 3 - Font Changes - End
             E()
                 .Class(SeparatedChatGameScreen.StyleClassChatContainer)
                 .Panel(new StyleBoxFlat(sheet.SecondaryPalette.Background)),

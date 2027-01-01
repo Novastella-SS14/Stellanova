@@ -5,7 +5,9 @@ using Robust.Client.Graphics;
 namespace Content.Client._Stellanova.Stylesheets.Fonts;
 
 /// <summary>
-/// Draws a one-pixel shadow without changing glyph advances or line spacing.
+/// Adds the ChatFont shadow at the glyph level so plain and formatted text share
+/// the effect without duplicating the chat rendering code. Only the shadow is offset.
+/// Layout uses the original metrics so the extra pixel cannot change line wrapping.
 /// </summary>
 internal sealed class ShadowFont(Font inner) : Font
 {

@@ -36,7 +36,7 @@ namespace Content.Client.Stylesheets
             UnusedSheetlets = [..tys];
 
             Stylesheets = new Dictionary<string, Stylesheet>();
-            SheetNanotrasen = InitStellanovaStylesheet(); // #Stellanova Changes - 3
+            SheetNanotrasen = InitStellanovaStylesheet(); // Stellanova - PR№ 3 - Font Changes
             SheetSystem = Init(new SystemStylesheet(new BaseStylesheet.NoConfig(), this));
 
             _userInterfaceManager.Stylesheet = SheetNanotrasen;

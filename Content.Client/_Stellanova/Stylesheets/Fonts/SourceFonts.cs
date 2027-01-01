@@ -4,6 +4,11 @@ using Robust.Client.ResourceManagement;
 
 namespace Content.Client._Stellanova.Stylesheets.Fonts;
 
+/// <summary>
+/// Chat markup can override the panel font, so changing the panel alone leaves parts
+/// of a message with different metrics. Both paths use this font stack to keep the
+/// speaker name and quoted speech aligned even when Verdana is unavailable.
+/// </summary>
 internal static class SourceFonts
 {
     // Verdana Bold can be supplied by a local resource mount.

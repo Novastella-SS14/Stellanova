@@ -1,3 +1,4 @@
+using Content.Client._Stellanova.Stylesheets.Fonts; // Stellanova - PR№ 3 - Font Changes
 using Content.Client.Examine;
 using Content.Client.Stylesheets.Fonts;
 using Content.Client.Stylesheets.SheetletConfigs;
@@ -53,12 +54,12 @@ public sealed class TooltipSheetlet<T> : Sheetlet<T> where T: PalettedStylesheet
 
             E<PanelContainer>()
                 .Class("speechBox", "whisperBox")
-                .ParentOf(E<RichTextLabel>().Class("bubbleContent"))
-                .Prop(Label.StylePropertyFont, sheet.BaseFont.GetFont(12, FontKind.Italic)),
+                .ParentOf(E<RichTextLabel>())
+                .Font(SourceFonts.HudHintTextSmall(ResCache, 12)),
             E<PanelContainer>()
                 .Class("speechBox", "emoteBox")
                 .ParentOf(E<RichTextLabel>().Class("bubbleContent"))
-                .Prop(Label.StylePropertyFont, sheet.BaseFont.GetFont(12, FontKind.Italic)),
+                .Prop(Label.StylePropertyFont, SourceFonts.HudHintTextSmall(ResCache, 12)),
         ];
     }
 }

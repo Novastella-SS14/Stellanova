@@ -1,4 +1,4 @@
-- files: ["DejaVuSans-Bold.ttf"]
+- files: ["DejaVuSans.ttf", "DejaVuSans-Bold.ttf"]
   license: "Bitstream-Vera AND LicenseRef-Arev"
   copyright: "Copyright 2003 Bitstream, Inc. DejaVu changes are public domain. Arev glyphs copyright Tavmjong Bah. See LICENSE_DEJAVU."
   source: "https://github.com/matplotlib/matplotlib/blob/main/lib/matplotlib/mpl-data/fonts/ttf/DejaVuSans-Bold.ttf"

@@ -12,11 +12,19 @@ namespace Content.Client._Stellanova.Stylesheets.Fonts;
 /// </summary>
 internal static class SourceFonts
 {
-    // Verdana Bold can be supplied by a local resource mount.
+    private const string FontDirectory = "/Fonts/_Stellanova/DejaVuSans/";
+    public const string HintFontId = "HudHintTextSmall";
+
+    public static Font HudHintTextSmall(IResourceCache cache, int size)
+        => Load(cache, size, "/Fonts/Verdana/verdana.ttf", FontDirectory + "DejaVuSans.ttf");
+
     public static Font HudDefault(IResourceCache cache, int size)
     {
-        const string verdana = "/Fonts/Verdana/verdanab.ttf";
-        const string fallback = "/Fonts/_Stellanova/DejaVuSans/DejaVuSans-Bold.ttf";
+        return Load(cache, size, "/Fonts/Verdana/verdanab.ttf", FontDirectory + "DejaVuSans-Bold.ttf");
+    }
+
+    private static Font Load(IResourceCache cache, int size, string verdana, string fallback)
+    {
         const string symbols = "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf";
         var font = cache.GetFont(cache.ContentFileExists(verdana)
             ? new[] { verdana, fallback, symbols }

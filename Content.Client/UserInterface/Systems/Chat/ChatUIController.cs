@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using System.Numerics;
+using Content.Client._Stellanova.Stylesheets.Fonts; // Stellanova - PR№ 3 - Font Changes
 using Content.Client.Administration.Managers;
 using Content.Client.Chat;
 using Content.Client.Chat.Managers;
@@ -826,6 +827,10 @@ public sealed partial class ChatUIController : UIController
 
     public void ProcessChatMessage(ChatMessage msg, bool speechBubble = true)
     {
+        // Stellanova - PR№ 3 - Keep italic markup elsewhere intact.
+        if (msg.Channel is ChatChannel.Whisper or ChatChannel.Emotes)
+            msg.WrappedMessage = SharedChatSystem.InjectTagInsideTag(msg, "italic", "font", SourceFonts.HintFontId, null);
+
         // color the name unless it's something like "the old man"
         if ((msg.Channel == ChatChannel.Local || msg.Channel == ChatChannel.Whisper) && _chatNameColorsEnabled)
         {

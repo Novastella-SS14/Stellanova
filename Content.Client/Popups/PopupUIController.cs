@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._Stellanova.Stylesheets.Fonts; // Stellanova - PR№ 3 - Font Changes
 using Content.Client.Gameplay;
 using Content.Shared.Popups;
 using Robust.Client.Graphics;
@@ -26,9 +27,9 @@ public sealed class PopupUIController : UIController, IOnStateEntered<GameplaySt
         base.Initialize();
         var cache = IoCManager.Resolve<IResourceCache>();
 
-        _smallFont = new VectorFont(cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Italic.ttf"), 10);
-        _mediumFont = new VectorFont(cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Italic.ttf"), 12);
-        _largeFont = new VectorFont(cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-BoldItalic.ttf"), 14);
+        _smallFont = SourceFonts.HudHintTextSmall(cache, 10);
+        _mediumFont = SourceFonts.HudHintTextSmall(cache, 12);
+        _largeFont = SourceFonts.HudHintTextSmall(cache, 14);
     }
 
     public void OnStateEntered(GameplayState state)

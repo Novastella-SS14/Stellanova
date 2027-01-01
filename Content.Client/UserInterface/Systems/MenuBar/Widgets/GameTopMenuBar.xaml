@@ -12,7 +12,10 @@
            HorizontalAlignment="Stretch"
            VerticalAlignment="Top"
 >
-    <!-- Stellanova - PR№ 3 - Keep shortcuts accessible in narrow chat panels. -->
+    <!-- Stellanova - PR№ 3 - Menu Wrapping - Start -->
+    <!-- The separated HUD can be narrower than a full row of shortcuts.
+         Let the wrapping container own both gaps. Row ends vary with panel width
+         and visible actions, so no button should have a fixed corner cutout. -->
     <WrapContainer HorizontalExpand="True" SeparationOverride="5" CrossSeparationOverride="5">
         <ui:MenuButton
             Name="EscapeButton"
@@ -22,8 +25,7 @@
             ToolTip="{Loc 'game-hud-open-escape-menu-button-tooltip'}"
             MinSize="70 64"
             HorizontalExpand="True"
-            AppendStyleClass="{x:Static style:StyleClass.ButtonSquare}"
-            />
+            AppendStyleClass="{x:Static style:StyleClass.ButtonSquare}" /> <!-- Stellanova - PR№ 3 - Square Corners -->
         <ui:MenuButton
             Name="GuidebookButton"
             Access="Internal"
@@ -102,7 +104,7 @@
             ToolTip="{Loc 'ui-options-function-open-a-help'}"
             MinSize="42 64"
             HorizontalExpand="True"
-            AppendStyleClass="{x:Static style:StyleClass.ButtonSquare}"
-            />
+            AppendStyleClass="{x:Static style:StyleClass.ButtonSquare}" /> <!-- Stellanova - PR№ 3 - Square Corners -->
     </WrapContainer>
+    <!-- Stellanova - PR№ 3 - Menu Wrapping - End -->
 </widgets:GameTopMenuBar>

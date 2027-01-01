@@ -827,9 +827,12 @@ public sealed partial class ChatUIController : UIController
 
     public void ProcessChatMessage(ChatMessage msg, bool speechBubble = true)
     {
-        // Stellanova - PR№ 3 - Keep italic markup elsewhere intact.
+        // Stellanova - PR№ 3 - Speech Markup - Start
+        // The server wraps whispers and emotes in italic tags. Override the font
+        // inside that wrapper only, leaving italics in other messages and guides intact.
         if (msg.Channel is ChatChannel.Whisper or ChatChannel.Emotes)
             msg.WrappedMessage = SharedChatSystem.InjectTagInsideTag(msg, "italic", "font", SourceFonts.HintFontId, null);
+        // Stellanova - PR№ 3 - Speech Markup - End
 
         // color the name unless it's something like "the old man"
         if ((msg.Channel == ChatChannel.Local || msg.Channel == ChatChannel.Whisper) && _chatNameColorsEnabled)

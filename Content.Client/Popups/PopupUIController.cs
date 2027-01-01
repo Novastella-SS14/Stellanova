@@ -27,9 +27,13 @@ public sealed class PopupUIController : UIController, IOnStateEntered<GameplaySt
         base.Initialize();
         var cache = IoCManager.Resolve<IResourceCache>();
 
+        // Stellanova - PR№ 3 - Popup Fonts - Start
+        // World and screen popups both use DrawPopup directly, bypassing stylesheet fonts.
+        // Keep the three size tiers so caution messages retain their visual hierarchy.
         _smallFont = SourceFonts.CenterPrintText(cache, 12);
         _mediumFont = SourceFonts.CenterPrintText(cache, 14);
         _largeFont = SourceFonts.CenterPrintText(cache, 16);
+        // Stellanova - PR№ 3 - Popup Fonts - End
     }
 
     public void OnStateEntered(GameplayState state)

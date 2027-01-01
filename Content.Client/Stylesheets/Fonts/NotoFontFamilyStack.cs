@@ -85,6 +85,8 @@ public sealed class NotoFontFamilyStack(IResourceCache resCache, string variant 
     public Font GetFont(int size, FontKind kind = FontKind.Regular)
     {
         // Stellanova - PR№ 3 - Font Changes - Start
+        // Only the default family shares ChatFont across regular and bold text.
+        // Named variants and italics still need their original glyph fallback chains.
         if (_useChatFont && kind is FontKind.Regular or FontKind.Bold)
             return SourceFonts.HudDefault(resCache, size);
         // Stellanova - PR№ 3 - Font Changes - End

@@ -54,12 +54,16 @@ public sealed class TooltipSheetlet<T> : Sheetlet<T> where T: PalettedStylesheet
 
             E<PanelContainer>()
                 .Class("speechBox", "whisperBox")
+                // Stellanova - PR№ 3 - Whisper Bubbles - Start
+                // Compact bubbles lack the bubbleContent class. Both layouts extract the
+                // text without the surrounding chat font tag, so style the label here.
                 .ParentOf(E<RichTextLabel>())
                 .Font(SourceFonts.CenterPrintText(ResCache, SourceFonts.SpeechSize)),
+                // Stellanova - PR№ 3 - Whisper Bubbles - End
             E<PanelContainer>()
                 .Class("speechBox", "emoteBox")
                 .ParentOf(E<RichTextLabel>().Class("bubbleContent"))
-                .Prop(Label.StylePropertyFont, SourceFonts.CenterPrintText(ResCache, SourceFonts.SpeechSize)),
+                .Prop(Label.StylePropertyFont, SourceFonts.CenterPrintText(ResCache, SourceFonts.SpeechSize)), // Stellanova - PR№ 3 - Emote Bubbles
         ];
     }
 }

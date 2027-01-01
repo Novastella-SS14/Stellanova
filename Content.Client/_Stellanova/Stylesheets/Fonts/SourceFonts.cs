@@ -24,12 +24,15 @@ internal static class SourceFonts
     {
         var font = Load(cache, size, "/Fonts/Verdana/verdanab.ttf", FontDirectory + "DejaVuSans-Bold.ttf");
 
-        // Preserve size inheritance for nested markup at non-default sizes.
+        // FontTag.GetSizeForFontTag reads sizes only from VectorFont and StackedFont.
+        // Wrapping any other size in ShadowFont would reset nested tags to the default.
         return size == FontTag.DefaultSize ? new ShadowFont(font) : font;
     }
 
     private static Font Load(IResourceCache cache, int size, string localFont, string fallback)
     {
+        // Licensed system fonts are optional local mounts. Keep the bundled face
+        // in the stack even when mounted to cover glyphs missing from the local font.
         const string symbols = "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf";
         return cache.GetFont(cache.ContentFileExists(localFont)
             ? new[] { localFont, fallback, symbols }

@@ -22,7 +22,7 @@
             ToolTip="{Loc 'game-hud-open-escape-menu-button-tooltip'}"
             MinSize="70 64"
             HorizontalExpand="True"
-            AppendStyleClass="{x:Static style:StyleClass.ButtonOpenRight}"
+            AppendStyleClass="{x:Static style:StyleClass.ButtonSquare}"
             />
         <ui:MenuButton
             Name="GuidebookButton"
@@ -102,7 +102,7 @@
             ToolTip="{Loc 'ui-options-function-open-a-help'}"
             MinSize="42 64"
             HorizontalExpand="True"
-            AppendStyleClass="{x:Static style:StyleClass.ButtonOpenLeft}"
+            AppendStyleClass="{x:Static style:StyleClass.ButtonSquare}"
             />
     </WrapContainer>
 </widgets:GameTopMenuBar>

@@ -8,30 +8,29 @@ namespace Content.Client._Stellanova.Stylesheets.Fonts;
 /// <summary>
 /// Chat markup can override the panel font, so changing the panel alone leaves parts
 /// of a message with different metrics. Both paths use this font stack to keep the
-/// speaker name and quoted speech aligned even when Verdana is unavailable.
+/// speaker name and quoted speech aligned even when local fonts are unavailable.
 /// </summary>
 internal static class SourceFonts
 {
     private const string FontDirectory = "/Fonts/_Stellanova/DejaVuSans/";
-    public const string HintFontId = "HudHintTextSmall";
+    public const string HintFontId = "BudgetLabel";
 
-    public static Font HudHintTextSmall(IResourceCache cache, int size)
-        => Load(cache, size, "/Fonts/Verdana/verdana.ttf", FontDirectory + "DejaVuSans.ttf");
+    public static Font BudgetLabel(IResourceCache cache, int size)
+        => Load(cache, size, "/Fonts/CourierNew/cour.ttf", "/Fonts/RobotoMono/RobotoMono-Regular.ttf");
 
     public static Font HudDefault(IResourceCache cache, int size)
     {
-        return Load(cache, size, "/Fonts/Verdana/verdanab.ttf", FontDirectory + "DejaVuSans-Bold.ttf");
+        var font = Load(cache, size, "/Fonts/Verdana/verdanab.ttf", FontDirectory + "DejaVuSans-Bold.ttf");
+
+        // Preserve size inheritance for nested markup at non-default sizes.
+        return size == FontTag.DefaultSize ? new ShadowFont(font) : font;
     }
 
-    private static Font Load(IResourceCache cache, int size, string verdana, string fallback)
+    private static Font Load(IResourceCache cache, int size, string localFont, string fallback)
     {
         const string symbols = "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf";
-        var font = cache.GetFont(cache.ContentFileExists(verdana)
-            ? new[] { verdana, fallback, symbols }
+        return cache.GetFont(cache.ContentFileExists(localFont)
+            ? new[] { localFont, fallback, symbols }
             : new[] { fallback, symbols }, size);
-
-        // FontTag.GetSizeForFontTag only reads VectorFont and StackedFont.
-        // Wrapping any other size would reset nested tags to the default size.
-        return size == FontTag.DefaultSize ? new ShadowFont(font) : font;
     }
 }

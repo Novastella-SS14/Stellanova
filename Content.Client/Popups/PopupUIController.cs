@@ -27,9 +27,9 @@ public sealed class PopupUIController : UIController, IOnStateEntered<GameplaySt
         base.Initialize();
         var cache = IoCManager.Resolve<IResourceCache>();
 
-        _smallFont = SourceFonts.HudHintTextSmall(cache, 10);
-        _mediumFont = SourceFonts.HudHintTextSmall(cache, 12);
-        _largeFont = SourceFonts.HudHintTextSmall(cache, 14);
+        _smallFont = SourceFonts.BudgetLabel(cache, 10);
+        _mediumFont = SourceFonts.BudgetLabel(cache, 12);
+        _largeFont = SourceFonts.BudgetLabel(cache, 14);
     }
 
     public void OnStateEntered(GameplayState state)

@@ -1,3 +1,4 @@
+using Content.Client._Stellanova.Stylesheets.Fonts; // Stellanova - PR№ 3 - Font Changes
 using Content.Client.Resources;
 using JetBrains.Annotations;
 using Robust.Client.Graphics;
@@ -15,6 +16,7 @@ namespace Content.Client.Stylesheets.Fonts;
 [PublicAPI]
 public sealed class NotoFontFamilyStack(IResourceCache resCache, string variant = "")
 {
+    private readonly bool _useChatFont = variant.Length == 0; // Stellanova - PR№ 3 - Font Changes
     /// <summary>
     ///     The primary font path, with string substitution markers.
     /// </summary>
@@ -82,6 +84,12 @@ public sealed class NotoFontFamilyStack(IResourceCache resCache, string variant 
     /// <returns>A Font resource.</returns>
     public Font GetFont(int size, FontKind kind = FontKind.Regular)
     {
+        // Stellanova - PR№ 3 - Font Changes - Start
+        // Only the default family shares ChatFont across regular and bold text.
+        // Named variants and italics still need their original glyph fallback chains.
+        if (_useChatFont && kind is FontKind.Regular or FontKind.Bold)
+            return SourceFonts.HudDefault(resCache, size);
+        // Stellanova - PR№ 3 - Font Changes - End
         //ALDebugTools.AssertContains(AvailableKinds, kind);
         var paths = GetFontPaths(kind);
 

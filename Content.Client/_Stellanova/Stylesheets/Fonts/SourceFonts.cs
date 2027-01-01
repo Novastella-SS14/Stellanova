@@ -1,6 +1,7 @@
 using Content.Client.Resources;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
+using Robust.Client.UserInterface.RichText;
 
 namespace Content.Client._Stellanova.Stylesheets.Fonts;
 
@@ -21,6 +22,8 @@ internal static class SourceFonts
             ? new[] { verdana, fallback, symbols }
             : new[] { fallback, symbols }, size);
 
-        return new ShadowFont(font);
+        // FontTag.GetSizeForFontTag only reads VectorFont and StackedFont.
+        // Wrapping any other size would reset nested tags to the default size.
+        return size == FontTag.DefaultSize ? new ShadowFont(font) : font;
     }
 }

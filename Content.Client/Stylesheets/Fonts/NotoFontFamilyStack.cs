@@ -1,3 +1,4 @@
+using Content.Client._Stellanova.Stylesheets.Fonts; // #Stellanova Changes - 3
 using Content.Client.Resources;
 using JetBrains.Annotations;
 using Robust.Client.Graphics;
@@ -15,8 +16,7 @@ namespace Content.Client.Stylesheets.Fonts;
 [PublicAPI]
 public sealed class NotoFontFamilyStack(IResourceCache resCache, string variant = "")
 {
-    private readonly bool _useChatFont = variant.Length == 0;
-
+    private readonly bool _useChatFont = variant.Length == 0; // #Stellanova Changes - 3
     /// <summary>
     ///     The primary font path, with string substitution markers.
     /// </summary>
@@ -84,9 +84,13 @@ public sealed class NotoFontFamilyStack(IResourceCache resCache, string variant 
     /// <returns>A Font resource.</returns>
     public Font GetFont(int size, FontKind kind = FontKind.Regular)
     {
+        // #Stellanova Changes - 3 - Start
         if (_useChatFont && kind is FontKind.Regular or FontKind.Bold)
-            return new ShadowFont(SourceFonts.HudDefault(resCache, size));
+            return SourceFonts.HudDefault(resCache, size);
+        // #Stellanova Changes - 3 - End
+        //ALDebugTools.AssertContains(AvailableKinds, kind);
+        var paths = GetFontPaths(kind);
 
-        return resCache.GetFont(GetFontPaths(kind), size);
+        return resCache.GetFont(paths, size);
     }
 }

@@ -1,25 +1,12 @@
 using System.Numerics;
 using System.Text;
-using Content.Client.Resources;
 using Robust.Client.Graphics;
-using Robust.Client.ResourceManagement;
 
-namespace Content.Client.Stylesheets.Fonts;
+namespace Content.Client._Stellanova.Stylesheets.Fonts;
 
-internal static class SourceFonts
-{
-    // Verdana Bold can be supplied by a local resource mount.
-    public static Font HudDefault(IResourceCache cache, int size)
-    {
-        const string verdana = "/Fonts/Verdana/verdanab.ttf";
-        const string fallback = "/Fonts/DejaVuSans/DejaVuSans-Bold.ttf";
-        const string symbols = "/Fonts/NotoSans/NotoSansSymbols2-Regular.ttf";
-        return cache.GetFont(cache.ContentFileExists(verdana)
-            ? new[] { verdana, fallback, symbols }
-            : new[] { fallback, symbols }, size);
-    }
-}
-
+/// <summary>
+/// Draws a one-pixel shadow without changing glyph advances or line spacing.
+/// </summary>
 internal sealed class ShadowFont(Font inner) : Font
 {
     public override int GetAscent(float scale) => inner.GetAscent(scale);
